@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Staff Application Form</title>
+  <link rel="stylesheet" href="/public/css/style.css" />
+</head>
+<body>
+
+  <form id="application-form">
+
+    <h2>Staff Application Form</h2>
+
+    <!-- Terms -->
+    <section>
+      <h3>Terms & Responsibilities</h3>
+      <p>
+        By applying for a staff position, you agree to the following terms:
+        <br><br>
+        You must act responsibly, maintain respect for all, avoid disclosing private information, and follow server rules strictly.
+        Any breach of these terms may lead to immediate removal from staff. This includes abuse of power, inappropriate behavior,
+        or revealing confidential information shared within the staff team.
+        <br><br>
+        If accepted, you also agree to being an active participant, reporting inappropriate behavior, and helping maintain a safe space.
+      </p>
+      <label>
+        <input type="checkbox" name="accepted_terms" required />
+        I agree to the terms and conditions.
+      </label>
+    </section>
+
+    <!-- Section 1: Basic Info -->
+    <section>
+      <h3>Section 1: Basic Information</h3>
+      <input type="text" name="full_name" placeholder="Full Name" required />
+      <input type="email" name="email" placeholder="Email" required />
+      <input type="text" name="discord_username" placeholder="Discord Username" required />
+      <input type="number" name="age" placeholder="Age" required />
+      <input type="text" name="timezone" placeholder="Timezone" required />
+    </section>
+
+    <!-- Section 2: Staff Experience -->
+    <section>
+      <h3>Section 2: Experience</h3>
+      <textarea name="experience" placeholder="Do you have previous staff experience?" required></textarea>
+      <textarea name="mod_tools" placeholder="Are you familiar with moderation tools? Which ones?" required></textarea>
+      <textarea name="ban_kick_approach" placeholder="How do you decide to warn, kick or ban a user?" required></textarea>
+      <textarea name="conflict_resolution" placeholder="Describe how you handle conflicts" required></textarea>
+      <textarea name="daily_activity" placeholder="How many hours can you be active daily?" required></textarea>
+    </section>
+
+    <!-- Section 3: Personality & Motivation -->
+    <section>
+      <h3>Section 3: Personal Motivation</h3>
+      <textarea name="why_staff" placeholder="Why do you want to become staff?" required></textarea>
+      <textarea name="values" placeholder="What values do you think are important in a team?" required></textarea>
+      <textarea name="deal_pressure" placeholder="How do you handle pressure or stressful situations?" required></textarea>
+      <textarea name="teamwork" placeholder="Do you consider yourself a team player? Explain." required></textarea>
+      <textarea name="improvement" placeholder="What would you improve in this server?" required></textarea>
+    </section>
+
+    <!-- Section 4: Scenario Questions -->
+    <section>
+      <h3>Section 4: Scenario-Based Questions</h3>
+      <textarea name="scenario_1" placeholder="A user is posting offensive messages. What do you do?" required></textarea>
+      <textarea name="scenario_2" placeholder="You catch another staff member abusing power. How do you handle it?" required></textarea>
+      <textarea name="scenario_3" placeholder="A user is constantly spamming in chat. What is your first action?" required></textarea>
+      <textarea name="scenario_4" placeholder="Someone is arguing against rules with hostility. What do you do?" required></textarea>
+      <textarea name="final_comments" placeholder="Anything else you’d like to add?" required></textarea>
+    </section>
+
+    <button type="submit">Submit Application</button>
+  </form>
+
+  <script src="/public/js/script.js"></script>
+</body>
+</html>

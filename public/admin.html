@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Painel Admin</title>
+  <link rel="stylesheet" href="/public/css/admin.css" />
+</head>
+<body>
+  <h2>Submissões Recebidas</h2>
+  <table id="tabela">
+    <thead>
+      <tr>
+        <th>Nome</th>
+        <th>Email</th>
+        <th>Mensagem</th>
+        <th>Status</th>
+        <th>Ações</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    const token = new URLSearchParams(location.search).get("token");
+
+    if (!token) alert("Token de admin necessário!");
+
+    async function carregar() {
+      const resp = await fetch(`/api/list?token=${token}`);
+      const dados = await resp.json();
+      const tbody = document.querySelector("#tabela tbody");
+      tbody.innerHTML = "";
+
+      dados.forEach((item) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${item.nome}</td>
+          <td>${item.email}</td>
+          <td>${item.mensagem}</td>
+          <td>${item.status || "pendente"}</td>
+          <td>
+            <button onclick="atualizar('${item._id}', 'aceito')">Aceitar</button>
+            <button onclick="atualizar('${item._id}', 'rejeitado')">Rejeitar</button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    async function atualizar(id, status) {
+      await fetch(`/api/update?token=${token}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id, status }),
+      });
+      carregar();
+    }
+
+    carregar();
+  </script>
+</body>
+</html>
